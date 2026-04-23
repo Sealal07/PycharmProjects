@@ -1,0 +1,20 @@
+body{
+    font-family: 'Arial';
+    background-color: #666666;
+    color: white;
+}
+
+h3{
+    font-size: 56px;
+    color: pink;
+    text-decoration: underline;
+}
+p{
+    border: 3px dotted white;
+    width: 50%;
+    padding: 50px;
+}
+
+img{
+    border-radius: 50px;
+}

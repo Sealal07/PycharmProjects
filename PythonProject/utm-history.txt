@@ -1,0 +1,2 @@
+[2026-01-22 14:10:20] https://example.com?utm_source=yandex&utm_medium=cpc&utm_campaign=mk-python-kids
+[2026-01-22 16:03:59] http://example.com?utm_source=vk&utm_medium=cpc&utm_campaign=a

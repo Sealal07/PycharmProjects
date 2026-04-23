@@ -1,0 +1,27 @@
+python -m venv .venv
+source .venv/Scripts/activate
+pip install django
+django-admin startproject core
+cd core
+python manage.py startapp shop
+pip freeze > requirements.txt
+git init
+
+echo ".venv/
+*.pyc
+db.sqlite3" > .gitignore
+
+git add .
+git commit -m "Initial commit: django with test"
+git branch -M main
+git remote add origin https://github.com/Sealal07/shopPHY51.git
+git push -u origin main
+
+git add .
+git commit -m "Add github actions ci"
+git push -u origin main
+
+pip install psycopg2-binary
+pip freeze > requirements.txt
+
+

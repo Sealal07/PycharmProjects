@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <nav>
+            <a href="/">Авторы</a> |
+            <a href="/books">Книги</a> |
+            {% if user %}
+            <a href="/profile">Мой профиль ({{ user.username }})</a> |
+            <a href="/logout">Выйти</a>
+            {% else %}
+            <a href="/login">Войти</a>
+            <a href="/register">Зарегистрироваться</a>
+            {% endif %}
+        </nav>
+</header>
+<main>
+    <h1>Личный кабинет {{ user.username }}</h1>
+    <p>Прочитано {{ user.read_books|length }} книг</p>
+    <ul>
+        {% for book in user.read_books %}
+            <li>{{ book.name }}</li>
+        {% endfor %}
+    </ul>
+    <a href="/books">К списку книг</a>
+    </main>
+<footer>
+        <p>2026 Библиотека</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+1)SSL-сертификат и время его действия
+HTTPS-защищенный сайт
+2)Заголовки http протокола
+GET POST DELETE OPTIONS HEAD PUT
+request   response
+X-Frame-Options - защита от кликджекинга
+Кликджекинг-это добавление сайта злоумышленника
+поверх другого прозрачным слоем с помощью
+<iframe>
+Content-Security-Policy (CSP) - защищает
+от подмены контента + защита от внедрения
+посторонних скриптов
+Strict-Transport-Security (HSTS)- заставляет
+браузер использовать защищенное подключение
+3)WHOIS-БД которая позволяет узнать информацию
+о доменах
+Киберсквоттинг - 
+https://my-shop.ru     https://my-sshop.ru
+https://check-site.com https://chek-site.com
+
+
+pip install requests pandas openpyxl plyer whois
+
+
+
+

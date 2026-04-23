@@ -1,0 +1,6 @@
+npx create-react-app test-app
+jsx
+npm start
+
+useState - состояние
+props - пропсы

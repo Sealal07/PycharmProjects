@@ -1,0 +1,25 @@
+{% extends 'articles/base.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="article-detail">
+        <div class="article-header">
+            <h1 class="detail-title">{{ article.title }}</h1>
+            <div class="detail-meta">
+                <span>Создано: {{ article.created_at|date:"d.m.Y H:i" }}</span>
+                <span>Обновлено: {{ article.updated_at|date:"d.m.Y H:i" }}</span>
+            </div>
+        </div>
+        
+        <div class="article-content">
+            {{ article.content|safe }}
+        </div>
+        
+        <div class="detail-actions">
+            <a href="{% url 'article_list' %}" class="btn btn-primary">Назад к статьям</a>
+            <a href="{% url 'article_edit' article.pk %}" class="btn btn-secondary">Редактировать</a>
+        </div>
+    </article>
+</div>
+{% endblock %}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ Лог-Файла Веб-Сервера</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+             background-color: #f2f2f2;
+        }
+        .summary-box {
+            background-color: #e9f7ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #b3e0ff;
+        }
+        .summary-box p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Анализ Лог-Файла Веб-Сервера</h1>
+
+        <div class="summary-box">
+            <h2>Общая Сводка Анализа</h2>
+            <p><strong>Время выполнения анализа:</strong> {{ analysis_time }}</p>
+            <p><strong>Общее количество запросов:</strong> {{ total_requests }}</p>
+            <p><strong>Общий объем переданных данных:</strong> {{ total_data }}</p>
+        </div>
+
+        <h2>Топ-10 самых посещаемых URL</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">№</th>
+                    <th style="width: 80%;">URL</th>
+                    <th style="width: 15%;">Количество Запросов</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in top_10_urls %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><code>{{ item[0] }}</code></td>
+                    <td>{{ item[1] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Сводка по Кодам Ответа (Статистика Статусов)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Группа Статусов</th>
+                    <th>Описание</th>
+                    <th>Количество Запросов</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2xx</td>
+                    <td>Успешные запросы (OK)</td>
+                    <td>{{ status_summary['2xx'] }}</td>
+                </tr>
+                <tr>
+                    <td>3xx</td>
+                    <td>Перенаправления (Redirects)</td>
+                    <td>{{ status_summary['3xx'] }}</td>
+                </tr>
+                <tr>
+                    <td>4xx</td>
+                    <td>Ошибки клиента (Client Errors)</td>
+                    <td>{{ status_summary['4xx'] }}</td>
+                </tr>
+                <tr>
+                    <td>5xx</td>
+                    <td>Ошибки сервера (Server Errors)</td>
+                    <td>{{ status_summary['5xx'] }}</td>
+                </tr>
+                <tr>
+                    <td>&lt;2xx / &gt;5xx</td>
+                    <td>Другие коды (Information/Custom)</td>
+                    <td>{{ status_summary['other'] }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Топ-10 самых "тяжелых" запросов (Size > {{ format_bytes(1024) }})</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">№</th>
+                    <th style="width: 15%;">Размер (байт)</th>
+                    <th style="width: 60%;">Запрос (Метод URL)</th>
+                    <th style="width: 10%;">IP</th>
+                    <th style="width: 10%;">Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in heavy_list %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ format_bytes(req.size) }}</td>
+                    <td><code>{{ req.request }}</code></td>
+                    <td>{{ req.ip }}</td>
+                    <td>{{ req.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Статистика по HTTP-Методам</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Метод</th>
+                    <th style="width: 85%;">Количество Запросов</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for method, count in analyzer.method_counts.items() %}
+                <tr>
+                    <td>{{ method }}</td>
+                    <td>{{ count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</body>
+</html>

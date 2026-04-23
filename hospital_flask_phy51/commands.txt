@@ -1,0 +1,9 @@
+flask run     --запускает сервер
+
+$env:FLASK_APP="run.py"   -- добавляет точку входа в переменную окружения
+flask db init  --инициализация миграций
+flask db migrate -m 'initial database'  --создание скрипта миграций
+python -m flask db migrate -m "initial database"
+flask db upgrade    --сохранить изменения
+pip freeze > requirements.txt
+pip install -r requirements.txt

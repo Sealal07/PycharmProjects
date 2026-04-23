@@ -1,0 +1,74 @@
+/*body{
+    background-color: #666666;
+    color: white;
+    font-family: 'Arial';
+}
+h3{
+    font-size: 52px;
+    line-height: 100px;
+    font-weight: 700;
+    width: 70vw;
+    border: 2px solid white;
+}
+div{
+    border: 10px dotted red;
+    width: 60%;
+    height: 45vh;
+}
+*/
+
+/* px
+% - относительно родителя
+vh- видимая высота (относительно окна)
+vw- видимая ширина (относительно окна)
+em- относительно шрифта род элемента
+rem- относительно шрифта корневого элемента(html)*/
+/*
+html{
+    font-size: 30px;
+}
+p{
+    font-size: 20px;
+}
+span{
+    font-size: 2rem;
+}*/
+
+#first{
+    color: pink;
+    box-sizing: border-box;
+    /* включает внутрь фактического
+    размера элемента padding и border*/
+}
+
+div{
+    width: 150px;
+    height: 150px;
+    /* 1 способ*/
+    padding-top: 20px;
+    padding-right: 30px;
+    padding-bottom: 10px;
+    padding-left: 25px;
+/* 2 способ*/
+    padding: 20px 30px 10px 25px;
+/* 3  top x bottom*/
+    padding: 20px 30px 10px;
+/* 4  y x */
+    padding: 30px 10px;
+/* 5 одинаковые*/
+    padding: 20px;
+    margin: 15px auto;
+    text-align: center;
+    border-width: 5px;
+    border-style: double;
+/*solid dotted dashed double*/
+    border-color: pink;
+    border: 3px solid pink;
+/*    border-bottom-width: 15px;
+    border-top: none;  */
+    border-top-right-radius: 50px;
+    /* x y blur spread color*/
+    box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, 0.2);
+    background-color: white;
+    display: inline-block;
+}
